@@ -1,7 +1,8 @@
 {
   "expo": {
-    "name": "wineries-ios-app",
-    "slug": "wineries-ios-app",
+    "name": "Wineries Ai",
+    "slug": "wineries-ai",
+    "scheme": "wineriesai",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -9,7 +10,7 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#FCF9F8"
     },
     "ios": {
       "supportsTablet": true
@@ -25,6 +26,10 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-web-browser",
+      "expo-font"
+    ]
   }
 }

@@ -1,0 +1,27 @@
+export const colors = {
+  bgCanvas: '#FCF9F8',
+  bgSurface: '#FEFCFB',
+  bgSurfaceAlt: '#F8F3EF',
+  surfaceWhite: '#FFFFFF',
+  primary: '#900C31',
+  primaryDark: '#5C081F',
+  primaryDarker: '#4B0719',
+  accent: '#CE004A',
+  accentBright: '#F10057',
+  accentSoft: '#FDE5EB',
+  accentGlow: '#E8E06366',
+  textPrimary: '#5C081F',
+  textSecondary: '#817770',
+  textTertiary: '#9E717A',
+  textInverse: '#FFFFFF',
+  textInverseMuted: '#B19196',
+  border: '#E0DAD5',
+  borderDark: '#B19196',
+  divider: '#DECED2',
+  oliveTag: '#86954D',
+  black: '#000000',
+  error: '#CE004A',
+  success: '#86954D',
+} as const;
+
+export type ColorToken = keyof typeof colors;

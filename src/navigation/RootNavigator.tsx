@@ -10,6 +10,7 @@ import { linking } from './linking';
 import { TabNavigator } from './TabNavigator';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
+const BYPASS_AUTH_FOR_PREVIEW = true;
 
 function AppNavigator(): React.JSX.Element {
   return (
@@ -37,14 +38,15 @@ function AppNavigator(): React.JSX.Element {
 
 export function RootNavigator(): React.JSX.Element {
   const { isAuthenticated, isLoading } = useAuth();
+  const shouldShowAppNavigator = BYPASS_AUTH_FOR_PREVIEW || isAuthenticated;
 
-  if (isLoading) {
+  if (isLoading && !BYPASS_AUTH_FOR_PREVIEW) {
     return <LoadingScreen />;
   }
 
   return (
     <NavigationContainer linking={linking} theme={navigationTheme}>
-      {isAuthenticated ? <AppNavigator /> : <AuthNavigator />}
+      {shouldShowAppNavigator ? <AppNavigator /> : <AuthNavigator />}
     </NavigationContainer>
   );
 }
